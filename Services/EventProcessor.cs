@@ -14,13 +14,22 @@ namespace CalendarChanger.Services
         public static async Task<CalendarEvent> ProcessAsync(this CalendarEvent ev, string baseUrl, CalendarContext db)
         {
             return (await ev.AddAttendees()
+                    .AddUrl(baseUrl)
                     .AddAppleLocation()
                     .SetTitleAsync(db))
-                    .SetDescription(baseUrl)
+                    .SetDescription()
                     .AddHashId(baseUrl);
         }
             
 
+        private static CalendarEvent AddUrl(this CalendarEvent ev, string baseUrl)
+        {
+            ev.Location = ev.Location.Replace("Zaal: ", "");
+            var segment = Uri.EscapeDataString(ev.Location?.Split('+')[0].Trim() ?? string.Empty);
+            ev.Url = new Uri(new Uri(baseUrl), $"MazeMap/{segment}");
+            return ev;
+        }
+            
         private static CalendarEvent AddAttendees(this CalendarEvent ev)
         {
             if (string.IsNullOrWhiteSpace(ev.Description)) return ev;
@@ -49,7 +58,6 @@ namespace CalendarChanger.Services
         {
             if (string.IsNullOrEmpty(ev.Location)) return ev;
 
-            ev.Location = ev.Location.Replace("Zaal: ", "");
             var location = SchoolLocation.GetAppleLocation(ev.Location);
             if (location == null) return ev;
 
@@ -78,7 +86,7 @@ namespace CalendarChanger.Services
             return ev;
         }
 
-        private static CalendarEvent SetDescription(this CalendarEvent ev, string baseUrl)
+        private static CalendarEvent SetDescription(this CalendarEvent ev)
         {
             var type = ev.GetEventType();
             ev.Properties.Add(new CalendarProperty("X-ORIGINAL-TYPE", type));
@@ -90,10 +98,8 @@ namespace CalendarChanger.Services
                 $"{(string.IsNullOrEmpty(extra) ? "" : "Added information:\n" + extra + "\n\n")}" +
                 $"Sync: {DateTime.Now.ToString(culture)}\n" +
                 $"Type: {type}\n" +
-                $"© Wouter ten Brinke - {DateTime.Now.Year}\n\n" +
-                $"Map: {baseUrl}/MazeMap/{ev.Location.Split('+')[0].Replace(" ", "")}\n";
-
-
+                $"© Wouter ten Brinke - {DateTime.Now.Year}\n";
+            
             return ev;
         }
 
