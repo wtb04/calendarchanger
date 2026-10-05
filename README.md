@@ -73,3 +73,5 @@ For example, add an endpoint named **exams** and include the types:
 
 These matching events will then be removed from `/other` and instead appear under:  
 [http://localhost:8080/exams](http://localhost:8080/exams)
+
+Made by [Wouter ten Brinke](https://woutertenbrinke.nl), with a [write-up of the project](https://woutertenbrinke.nl/projects/calendarchanger) on my site.
