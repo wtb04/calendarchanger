@@ -24,7 +24,8 @@ namespace CalendarChanger.Services
 
         private static CalendarEvent AddUrl(this CalendarEvent ev, string baseUrl)
         {
-            ev.Location = ev.Location.Replace("Zaal: ", "");
+            // An event without a location would otherwise fail the whole feed.
+            ev.Location = ev.Location?.Replace("Zaal: ", "");
             var segment = Uri.EscapeDataString(ev.Location?.Split('+')[0].Trim() ?? string.Empty);
             ev.Url = new Uri(new Uri(baseUrl), $"MazeMap/{segment}");
             return ev;
