@@ -20,7 +20,10 @@ namespace CalendarChanger.Infrastructure
         {
             var urls = await _db.RoosterUrls.Where(r => !r.Hidden).Select(r => r.Url).ToListAsync();
             if (urls.Count == 0)
-                throw new InvalidOperationException("No Rooster URLs defined.");
+            {
+                _logger.LogWarning("No visible rooster URLs defined; serving an empty calendar.");
+                return new Calendar();
+            }
 
             // A TimeEdit link that has expired (410 Gone) or fails for another
             // reason is skipped, so the feed still has the events of the others.
