@@ -11,7 +11,7 @@ permissions:
 
 jobs:
     docker-build:
-        uses: wtb04/Workflow-Templates/.github/workflows/docker-build-and-push-github.yml@main
+        uses: wtb04/workflow-templates/.github/workflows/docker-build-and-push-github.yml@main
         with:
             image-name: calendarchanger
             dockerfile: ./Dockerfile
