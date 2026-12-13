@@ -51,7 +51,7 @@ then run
 docker compose up -d
 ```
 
-Visit [http://localhost:8088](http://localhost:8088) and log in using the `ApiKey` you configured.
+Visit [http://localhost:8080](http://localhost:8080) and log in using the `ApiKey` you configured.
 
 In **Settings**, fill in the following fields:
 
