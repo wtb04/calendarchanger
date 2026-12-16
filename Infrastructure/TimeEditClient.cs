@@ -21,7 +21,7 @@ namespace CalendarChanger.Infrastructure
             var urls = await _db.RoosterUrls.Where(r => !r.Hidden).Select(r => r.Url).ToListAsync();
             if (urls.Count == 0)
             {
-                _logger.LogWarning("No visible rooster URLs defined; serving an empty calendar.");
+                _logger.LogInformation("No visible rooster URLs defined; serving an empty calendar.");
                 return new Calendar();
             }
 
